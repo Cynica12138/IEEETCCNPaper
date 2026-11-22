@@ -1,31 +1,31 @@
 {
-  "date": "2026-11-20",
+  "date": "2026-11-21",
   "manuscript_id": "TCCN-TP-26-1155",
   "pdfs": {
     "Response_to_Reviewers_EN.pdf": {
       "pages": 24,
-      "bytes": 3008492,
-      "sha256": "b132f5a5d260430e2314beb81ee818d02d7c06aee4d91cb9e9db1809fa2c4352"
+      "bytes": 2573087,
+      "sha256": "60e73bb1ab1cb52427619377657de5ad32e8deee66e873cdf99418dae721bc33"
     },
     "Response_to_Reviewers_EN_Marked.pdf": {
       "pages": 24,
-      "bytes": 3011407,
-      "sha256": "053cb323f709e586a5c3274ce3ef0e60f66087715e692f21d104cbae3105e928"
+      "bytes": 2576073,
+      "sha256": "f0f407d82d1509b1777336e43207eb62b5bb41eb39523cfbfe251cb2ac9cfd03"
     },
     "Revised_Manuscript_Clean.pdf": {
       "pages": 16,
-      "bytes": 5019928,
-      "sha256": "76b728bfe82cde9c2a21259f0b80850673ae24153297655bc6dfa8be3867c00f"
+      "bytes": 4595773,
+      "sha256": "750a13469b3fe49ccaf7ac943ada283b04bd4bf8b25b845023a1cbf54ffdc78a"
     },
     "Revised_Manuscript_Marked.pdf": {
       "pages": 16,
-      "bytes": 5021291,
-      "sha256": "ce886942f4a7bb3734c4c04a3ffe0415969ba7b401f653513039031bb49c1ed3"
+      "bytes": 4597247,
+      "sha256": "921ec12567af26686f703a867f3450b9764e56376a2f0b90e68acaad3386f4be"
     },
     "Revised_Manuscript_Marked_Reviewers.pdf": {
       "pages": 16,
-      "bytes": 5346285,
-      "sha256": "d066472d2340ef08337abdaebba842b048edddfdbd786d142aa365e5f20834a0"
+      "bytes": 5340419,
+      "sha256": "155550c0fdb44d0bef1bad4c462adb5367501fa205bea20e03ef4933419313a9"
     }
   },
   "comments": 19,
@@ -34,7 +34,7 @@
   "response_figures": 4,
   "response_tables": 2,
   "manuscript_references": 44,
-  "canonical_source_sha256": "20824ac0a2fedf962b388dd84d42be1e2ff467eb181c6ca37c28131aa56acb0c",
+  "canonical_source_sha256": "071e1a0bcf43bf7290179258a1866fecd8baa548cd0947c45f95f4fdd2e8e15d",
   "checks": {
     "canonical_source_matches": true,
     "marked_and_clean_content_match": true,
@@ -50,7 +50,7 @@
     "changed_pages_visually_reviewed": true
   },
   "figure_2": {
-    "source": "MAPPO框架1114.tif",
+    "source": "MAPPO\u6846\u67b61114.tif",
     "pixel_dimensions": [
       7845,
       3665
