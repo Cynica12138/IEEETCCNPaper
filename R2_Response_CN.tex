@@ -1,59 +1,97 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[hmargin=0.78in,vmargin=0.82in,headheight=15pt,headsep=16pt]{geometry}
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=15pt]{geometry}
 \usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
 \setmainfont{Times New Roman}
-\linespread{1.10}
-\usepackage{amsmath,booktabs,xcolor,fancyhdr,microtype}
+\usepackage{amsmath,amssymb,needspace,fancyhdr,booktabs,array}
 \usepackage[hidelinks]{hyperref}
-\definecolor{navy}{HTML}{123D62}
-\definecolor{muted}{HTML}{46596A}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{muted}TCCN-TP-26-1155.R1}
-\fancyhead[R]{\small\color{muted}审稿意见回复 · 中文对照稿}
-\fancyfoot[C]{\thepage}
-\setlength{\parskip}{2.5pt}\setlength{\parindent}{0pt}
-\newcommand{\topic}[1]{\par\medskip{\color{navy}\large\bfseries #1}\par}
-\newcommand{\remark}[1]{{\color{muted} #1\par}}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{revisionblue}{RGB}{0,70,175}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\linespread{1.16}
+\emergencystretch=2em
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small TCCN-TP-26-1155.R1}
+\fancyhead[R]{\small 审稿意见回复 · 中文对照稿}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={审稿意见逐条回复 -- TCCN-TP-26-1155.R1},pdfauthor={The Authors}}
 \begin{document}
-\begin{center}
-{\color{navy}\LARGE\bfseries 审稿意见逐条回复}\\[7pt]
-{\large\bfseries 面向多卫星直连终端低轨网络的分层负载均衡与协同跳波束}
+\begin{center}{\Large\bfseries 审稿意见逐条回复}\par\vspace{0.6em}
+{\bfseries 稿件编号：TCCN-TP-26-1155.R1}\par
+{\bfseries 面向多卫星直连终端低轨网络的分层负载均衡与协同跳波束}
 \end{center}
-\topic{编辑}
-\remark{仍有一位审稿人对本文的技术方法存在疑问。}
-感谢您处理我们的稿件。针对审稿人 3 的意见，我们已在修订稿中说明卫星如何获取非本星关联候选小区的业务摘要，并在第 I 节补充了相关工作。对意见 3.1 的回复给出了信令开销和传播时延的估算，以及补充仿真结果。
 
-标记稿中蓝色文字表示本轮修改。下文的页码、公式编号和参考文献编号均以修订稿为准。
-\topic{审稿人 1}
-\remark{修改后的论文已经解决了我提出的问题。}
+尊敬的编辑和各位审稿人：
+
+感谢各位再次审阅我们的稿件。以下逐条回复各项意见，并说明修订稿中的相应改动。
+
+标记稿中蓝色文字表示本轮修改。本回复以蓝色列出修订稿英文原文，并附中文译文。下文的页码、公式编号和参考文献编号均以修订稿为准。
+
+\section*{编辑}
+
+\begin{quote}\small 仍有一位审稿人对本文的技术方法存在疑问。\end{quote}
+
+\Needspace{4\baselineskip}\textbf{回复：}\par
+
+感谢您处理我们的稿件。针对审稿人 3 的意见，我们已在修订稿中说明卫星如何获取非本星关联候选小区的业务摘要，并在第 I 节补充了相关工作。在对意见 3.1 的回复中，我们还量化了信令开销，估算了传播时延，并给出了补充仿真结果。
+
+\section*{审稿人 1}
+
+\subsection*{意见 1.1}
+
+\begin{quote}\small 修改后的论文已经解决了我提出的问题。\end{quote}
+
+\Needspace{4\baselineskip}\textbf{回复：}\par
+
 衷心感谢您确认上一轮修改已解决相关问题，也感谢您在整个审稿过程中提供的宝贵意见。
-\topic{审稿人 2}
-\remark{我没有其他意见了。}
+
+\section*{审稿人 2}
+
+\subsection*{意见 2.1}
+
+\begin{quote}\small 我没有其他意见了。\end{quote}
+
+\Needspace{4\baselineskip}\textbf{回复：}\par
+
 感谢您在上一轮评审中投入时间并提出建设性建议，使论文表述更清晰、论证更严谨。
-\topic{审稿人 3 \enspace$\vert$\enspace 3.1 \enspace 候选小区观测信息的来源}
-\remark{作者对稿件作了大幅修改，解决了我之前提出的大部分问题，但仍有一些疑问。新引入的覆盖先验改善了对潜在星间干扰的表征。然而，根据式（33）至（40），关联其他卫星的候选小区也参与了局部图聚合。目前仍不清楚，在不增加额外星间信令的情况下，每颗卫星如何获得这些小区的实时队列长度、等待时间和历史吞吐量。}
 
-感谢审稿人提出这一重要问题。在单星关联约束下，每个小区的下行数据包仅缓存在其唯一服务卫星的星上队列中。因此，覆盖同一小区的其他卫星无法仅凭可见性信息推断其当前队列长度、平均排队时延、队首等待时间或历史吞吐量。我们认同，获取这四项动态业务特征确实需要额外的局部星间信令。
+\clearpage
 
-在原始仿真中，仿真器统一维护所有小区的队列和服务状态，但仅根据每颗卫星的可见候选小区集合构造其 Actor 的局部观测。该基准设置假设每个调度决策时刻均可获得这些小区的当前业务统计信息，未显式建模星间通信过程及其引入的时延。上一轮修改未能明确说明获取这些特征需要额外的局部星间信令，也未交代基准仿真忽略了相应的通信时延。对此，我们深表歉意。
+\section*{审稿人 3}
 
-我们所说的“无需额外逐时隙信令”仅指覆盖度 $v_j^n$ 和共同可见性先验 $\bar c_{ij}^n$。地面 NOCC 在每个 100 时隙（200 ms）的关联周期开始时，根据可见性矩阵计算这两项先验，并随关联更新一并下发。
+\subsection*{意见 3.1}
 
-对于本星服务的小区，卫星根据星上队列和服务记录计算式（33）中的四项动态特征。若真实候选小区 $j$ 由其他卫星服务（$m_t^{n,j}=0$），卫星 $n$ 可通过单跳星间链路（ISL）从其服务卫星获取 $[\bar q_t^{n,j},\bar d_t^{n,j},\bar w_t^{n,j},\bar\zeta_t^{n,j}]$，直接使用最近收到的摘要参与图聚合，无需等待下一份摘要。式（40）的动作掩码仍将波束照射限定在本星关联小区内。各卫星据此独立做出调度决策，无需逐时隙交换波束照射决策、功率分配、信道状态信息或全网状态。
+\begin{quote}\small 作者对稿件作了大幅修改，解决了我之前提出的大部分问题，但仍有一些疑问。新引入的覆盖先验改善了对潜在星间干扰的表征。然而，根据式（33）至（40），关联其他卫星的候选小区也参与了局部图聚合。目前仍不清楚，在不增加额外星间信令的情况下，每颗卫星如何获得这些小区的实时队列长度、等待时间和历史吞吐量。\end{quote}
 
-每个小区的摘要包含四个 32 位标量，共 16 字节。例如，每 2 ms 单向发送 6 个共享小区的业务摘要，载荷为每时隙 96 字节，折合 0.384 Mbps。以 100 Mbps 的星间链路为例，不计协议开销，这仅占链路容量的 0.384\%，每次发送耗时约 0.0077 ms。
+\Needspace{4\baselineskip}\textbf{回复：}\par
 
-\newpage
-我们以一组 16 星位置快照为例，单独估算传播时延。在该快照时刻，有 22 对卫星在至少一个共同候选小区的中心处均满足 $40^\circ$ 的最低仰角要求。单向传播时延中位数为 1.15 ms，其中 18 对小于 2 ms，其余 4 对介于 2 至 4 ms 之间。若在时隙边界发送摘要，并在其到达后的首个时隙边界使用，则仅考虑传播时延时，这两组分别对应 1 个和 2 个时隙的观测滞后。
+感谢审稿人提出这一重要问题。我们认同，获取非本星关联小区的业务统计信息确实需要额外的局部星间信令。每个小区的下行数据包仅缓存在其服务卫星上。其他卫星无法仅凭可见性信息推断该小区的队列长度、平均排队时延、队首等待时间或历史吞吐量。
 
-为评估邻星摘要滞后的影响，我们仅将来自邻星的四项动态特征分别延迟 1 个和 2 个时隙（2 ms 和 4 ms）。本星关联小区的观测保持实时，覆盖先验、动作掩码及动作执行时序均保持不变。
+我们所说的“无需逐时隙星间信令”仅适用于覆盖度 $v_j^n$ 和共同可见性先验 $\bar c_{ij}^n$。地面 NOCC 在每个 100 时隙（200 ms）的关联周期开始时，根据可见性矩阵计算这两项先验，并随关联更新一并下发。
 
-我们直接使用表 III 中以 5 个独立随机种子训练得到的策略，未重新训练。在每用户输入速率为 20、40 和 50 Mbps 时，各策略在三种延迟设置下均使用相同的 200 个测试场景。对每种负载和延迟组合，我们先对每个策略在 200 个场景中的结果取平均，再用 5 个种子各自的均值计算总平均值和逐点 95\% Student-$t$ 置信区间。
+服务卫星根据星上队列和服务记录计算式（33）中的四项动态特征。若可见候选小区 $j$ 由其他卫星服务（$m_t^{n,j}=0$），卫星 $n$ 可通过单跳星间链路（ISL）从该小区的服务卫星接收 $[\bar q_t^{n,j},\bar d_t^{n,j},\bar w_t^{n,j},\bar\zeta_t^{n,j}]$，用于局部图聚合。式（40）的动作掩码仍将波束照射限定在本星关联小区内。各卫星无需逐时隙交换波束照射决策、功率分配、信道状态信息或全网状态。
+
+基准仿真中，所有小区的队列和服务记录由仿真器统一维护。每颗卫星的 Actor 仅接收其可见候选小区的当前业务统计信息。上一轮修改未能明确说明获取邻星业务摘要需要额外的局部星间信令。对此，我们深表歉意。
+
+按每个标量 32 位计算，每个小区的业务摘要占 16 字节。例如，不计协议开销，单向发送 6 个共享小区的业务摘要，每时隙仅需 96 字节。对于高速激光星间链路，发送这部分载荷所需的时间相对于 2 ms 的时隙长度可以忽略。
+
+尽管信令载荷很小，星间传播时延仍可能导致调度性能下降。我们假设服务卫星在每个时隙边界发送业务摘要，接收卫星在每次调度决策时使用已收到的各小区最新摘要。因此，用于局部图聚合的动态特征可能已无法准确反映邻星所服务小区的当前队列状态。
+
+为估算由此产生的观测滞后，我们以一组 16 星位置快照为例。其中，有 22 对卫星在至少一个共同候选小区的中心处均满足 $40^\circ$ 的最低仰角要求。根据星间距离估算，单向传播时延的中位数为 1.15 ms。18 对卫星的传播时延小于 2 ms，其余 4 对介于 2 至 4 ms 之间。当时隙长度为 2 ms 且仅考虑传播时延时，这两组分别对应 1 个和 2 个时隙的观测滞后。
+
+据此，我们开展了补充实验，将观测滞后 1 个和 2 个时隙（2 ms 和 4 ms）的情况与零延迟基准进行比较。我们仅对来自邻星的四项动态特征施加延迟。本星关联小区的业务特征保持实时。覆盖先验、动作掩码及动作执行时序均保持不变。
+
+我们直接使用表 III 中为所提方案独立训练的 5 个策略，未进行额外训练。在每用户输入速率为 20、40 和 50 Mbps 时，各策略在三种延迟设置下均使用相同的 200 个测试场景。对每种负载和延迟组合，我们先对每个策略在 200 个场景中的结果取平均，再用 5 个种子各自的均值计算总平均值和逐点 95\% Student-$t$ 置信区间。
+\clearpage
 \begin{center}
 \textbf{表 R3-1　邻星信息存在固定延迟时的调度性能}\\[6pt]
 \small
 \setlength{\tabcolsep}{2pt}
-\renewcommand{\arraystretch}{1.18}
+\renewcommand{\arraystretch}{1.2}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
 \toprule
  &\multicolumn{3}{c}{吞吐量（Mbps/用户）} &\multicolumn{3}{c}{RT 排队时延（时隙）}\\
@@ -65,27 +103,63 @@
 2 时隙 & $19.07\pm 0.28$ & $37.96\pm 0.26$ & $45.53\pm 0.35$ & $2.266\pm 0.049$ & $4.701\pm 0.052$ & $7.652\pm 0.085$\\
 \bottomrule
 \end{tabular*}\\[4pt]
-\parbox{\linewidth}{\footnotesize\color{muted}各项为均值 $\pm$ 逐点 95\% 置信区间半宽。列标题 20、40、50 表示每用户输入速率（Mbps）。}
+\parbox{\linewidth}{\footnotesize 各项为均值 $\pm$ 逐点 95\% 置信区间半宽。列标题 20、40、50 表示每用户输入速率（Mbps）。}
 \end{center}
-如表 R3-1 所示，在三种负载和两种延迟下，相较于基准方案，平均吞吐量降幅均低于 1\%，RT 平均排队时延增幅均低于 0.3\%。两项均值的最大相对变化均出现在输入速率为 50 Mbps、延迟 2 个时隙时，分别为下降 0.89\% 和增加 0.24\%。在所测条件下，邻星业务摘要的短时滞后对调度性能影响较小。
+如表 R3-1 所示，在三种负载和两种延迟下，相较于基准方案，平均吞吐量降幅均低于 1\%，RT 平均排队时延增幅均低于 0.3\%。两项均值的最大相对变化均出现在输入速率为 50 Mbps、延迟 2 个时隙时，分别为下降 0.89\% 和增加 0.24\%。在所测条件下，邻星业务摘要滞后 1 个或 2 个时隙对平均吞吐量和 RT 平均排队时延的影响均较小。
 
-我们在第 I 节（第 3 页）明确指出，“无需逐时隙星间信令”仅适用于两项覆盖先验。我们还在第 V-A 节（第 7 页，式（34）后）说明了服务卫星如何共享四项动态特征。算法 2 第 11 行（第 10 页）也已明确构造局部观测时使用可见候选小区的特征。
+我们在修订稿中明确区分了周期级覆盖先验和需要通过邻星共享的动态业务特征，并相应修改了算法 2 中构造局部观测的步骤。
 
-本文主要通过仿真评估分层负载均衡与协同跳波束框架的性能。星间通信协议、链路拥塞及丢包等因素的详细建模超出了本文的研究范围。
+\Needspace{7\baselineskip}{\small\textbf{修订稿原文摘录（第 I 节，第三个贡献点，第 3 页）}\par}
+\begin{quote}\small\color{revisionblue}
+Each satellite's actor uses local observations to select the cells to illuminate and allocate transmit power among the corresponding beams. Its graph attention network (GAT) uses a coverage-overlap node feature and a common-visibility prior to represent potential inter-satellite interference. The NOCC updates both once per association period, so neither requires per-slot inter-satellite signaling. A gated recurrent unit (GRU) captures temporal dependencies.
+\par\color{black}
+每颗卫星的 Actor 根据局部观测选择待照射的小区，并在相应波束之间分配发射功率。其图注意力网络（GAT）利用覆盖重叠节点特征和共同可见性先验表征潜在的星间干扰。NOCC 每个关联周期更新一次这两项信息，因此二者均无需逐时隙星间信令。门控循环单元（GRU）用于捕获时间依赖关系。
+\end{quote}
 
-如审稿人认为有必要，我们很乐意将上述分析和实验结果补充至论文正文中。
+\Needspace{7\baselineskip}{\small\textbf{修订稿原文摘录（第 V-A 节，式（34）之后，第 7 页）}\par}
+\begin{quote}\small\color{revisionblue}
+Only the serving satellite buffers a cell's downlink packets. It computes the first four features in~(33) from its onboard queues and service records. For local graph aggregation, it can send these four scalars over inter-satellite links (ISLs) to neighboring satellites whose candidate sets include the cell. Given their compact size, these summaries can be exchanged over high-speed laser ISLs with little signaling overhead.
+\par\color{black}
+每个小区的下行数据包仅缓存在其服务卫星上。该卫星根据星上队列和服务记录计算式（33）中的前四项特征。对于同样将该小区纳入候选集的邻星，服务卫星可通过星间链路（ISL）向其发送这四个标量，供邻星进行局部图聚合。这些业务摘要较为精简，通过高速激光星间链路交换时仅需少量信令开销。
+\end{quote}
 
-\topic{审稿人 3 \enspace$\vert$\enspace 3.2 \enspace 相关工作}
-\remark{此外，建议补充联合波束方向控制与无线资源分配、星地一体化雾网络等主题的研究。}
-感谢审稿人的建议。我们已在第 I 节（第 2 页）补充了这两个研究方向的讨论。Yuan 等人 [27] 在兼顾用户公平性的同时，联合优化了波束方向、时隙、子信道和发射功率。本文关注地面控制中心确定小区关联关系后，各卫星如何根据队列状态和时延需求选择小区并分配功率。
+\Needspace{6\baselineskip}{\small\textbf{修订稿原文摘录（算法 2，第 11 行，第 10 页）}\par}
+\begin{quote}\small\color{revisionblue}
+Construct $o_t^n=\mathcal G_t^n$ from the traffic and service features of visible candidate cells and the period-level coverage priors. Obtain the action mask $m_t^n$.
+\par\color{black}
+根据可见候选小区的业务和服务特征以及周期级覆盖先验构造局部观测 $o_t^n=\mathcal G_t^n$，并获取动作掩码 $m_t^n$。
+\end{quote}
 
-文献 [30] 提出的星地一体化雾网络架构将星上无线资源管理与地面云辅助移动性管理相结合。在本文框架中，地面控制中心周期性更新小区关联关系，各卫星逐时隙调度波束并分配功率。
+如审稿人认为有必要，我们很乐意将上述信令开销与传播时延分析及补充实验结果纳入正文。
 
-{\small\color{muted}\raggedright
+\clearpage
+
+\subsection*{意见 3.2}
+
+\begin{quote}\small 此外，建议补充联合波束方向控制与无线资源分配、星地一体化雾网络等主题的研究。\end{quote}
+
+\Needspace{4\baselineskip}\textbf{回复：}\par
+
+感谢审稿人的建议。我们已在第 I 节（第 2 页）补充了两篇相关文献，并分别讨论了波束方向控制与无线资源联合分配 [27] 以及星地一体化雾网络 [30]。
+
+\Needspace{7\baselineskip}{\small\textbf{修订稿原文摘录（第 I 节，第 2 页，文献 [27]）}\par}
+\begin{quote}\small\color{revisionblue}
+Yuan et al.~[27] combined matching with externalities and successive convex approximation to jointly optimize beam directions, time slots, subchannels, and transmit power. Their approach improves the long-term sum rate while accounting for user fairness.
+\par\color{black}
+Yuan 等人 [27] 结合具有外部性的匹配理论与逐次凸近似方法，联合优化波束方向、时隙、子信道和发射功率。该方法在兼顾用户公平性的同时提高了长期总速率。
+\end{quote}
+
+\Needspace{7\baselineskip}{\small\textbf{修订稿原文摘录（第 I 节，第 2 页，文献 [30]）}\par}
+\begin{quote}\small\color{revisionblue}
+Yuan et al.~[30] proposed a satellite-terrestrial integrated fog architecture. Onboard processing enables adaptive beam scheduling, while cloud--fog collaboration supports mobility management.
+\par\color{black}
+Yuan 等人 [30] 提出了星地一体化雾网络架构。星上处理使卫星能够自适应地调度波束，云雾协同则为移动性管理提供支持。
+\end{quote}
+
+\section*{回复中引用的文献}
+{\small\raggedright
 [27] S. Yuan, Y. Sun, M. Peng, and R. Yuan, ``Joint beam direction control and radio resource allocation in dynamic multi-beam LEO satellite networks,''\space{}\textit{IEEE Trans. Veh. Technol.}, vol.~73, no.~6, pp.~8222--8237, Jun.~2024. \href{https://doi.org/10.1109/TVT.2024.3353339}{doi: 10.1109/TVT.2024.3353339}.\par
 [30] S. Yuan, M. Peng, and Y. Sun, ``Satellite-terrestrial integrated fog networks: Architecture, technologies, and challenges,''\space{}\textit{IEEE Wireless Commun.}, vol.~32, no.~4, pp.~208--215, Aug.~2025. \href{https://doi.org/10.1109/MWC.011.2400262}{doi: 10.1109/MWC.011.2400262}.\par}
 
 此致\\全体作者
 \end{document}
-
-

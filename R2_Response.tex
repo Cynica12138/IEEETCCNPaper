@@ -1,56 +1,97 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[hmargin=0.78in,vmargin=0.82in,headheight=15pt,headsep=16pt]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{mathptmx,amsmath,booktabs,xcolor,fancyhdr,microtype}
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb,needspace,fancyhdr,booktabs,array}
 \usepackage[hidelinks]{hyperref}
-\definecolor{navy}{HTML}{123D62}
-\definecolor{muted}{HTML}{46596A}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{muted}TCCN-TP-26-1155.R1}
-\fancyhead[R]{\small\color{muted}Response to Reviewers}
-\fancyfoot[C]{\thepage}
-\setlength{\parskip}{1.9pt}\setlength{\parindent}{0pt}
-\newcommand{\topic}[1]{\par\medskip{\color{navy}\large\bfseries #1}\par}
-\newcommand{\remark}[1]{{\color{muted}\itshape #1\par}}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{revisionblue}{RGB}{0,70,175}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\linespread{1.04}
+\emergencystretch=2em
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small TCCN-TP-26-1155.R1}
+\fancyhead[R]{\small Response to Reviewers}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Response to Reviewers -- TCCN-TP-26-1155.R1},pdfauthor={The Authors}}
 \begin{document}
-\begin{center}
-{\color{navy}\LARGE\bfseries Response to Reviewers}\\[7pt]
-{\large\bfseries Hierarchical Load Balancing and Cooperative Beam Hopping\\ for Multi-Satellite Direct-to-Cell LEO Networks}
+\begin{center}{\Large\bfseries Response to Reviewers}\par\vspace{0.6em}
+{\bfseries Manuscript ID: TCCN-TP-26-1155.R1}\par
+{\bfseries Hierarchical Load Balancing and Cooperative Beam Hopping for Multi-Satellite Direct-to-Cell LEO Networks}
 \end{center}
-\topic{Editor}
-\remark{One reviewer still has some questions on the technical approach.}
-Thank you for handling our manuscript. In response to Reviewer~3, we clarified how satellites obtain traffic summaries for candidate cells served by other satellites and expanded the related work in Section~I. Our response to Comment~3.1 includes estimates of signaling overhead and propagation delay and additional simulation results.
 
-Blue text in the marked manuscript indicates changes made in this revision. Page, equation, and reference numbers below refer to the revised manuscript.
-\topic{Reviewer 1}
-\remark{The revised paper has addressed my comment.}
+Dear Editor and Reviewers,
+
+Thank you for reviewing our revised manuscript. We respond to each comment below and indicate where we have revised the manuscript.
+
+Blue text identifies changes in the marked manuscript and excerpts from the revised manuscript in this response letter. Page, equation, and reference numbers below refer to the revised manuscript.
+
+\section*{Editor}
+
+\begin{quote}\small One reviewer still has some questions on the technical approach.\end{quote}
+
+\Needspace{4\baselineskip}\textbf{Response:}\par
+
+Thank you for handling our manuscript. In response to Reviewer~3, we clarified how satellites obtain traffic summaries for candidate cells served by other satellites and expanded the related work in Section~I. In our response to Comment~3.1, we also quantify the signaling overhead, estimate the propagation delay, and present additional simulation results.
+
+\section*{Reviewer 1}
+
+\subsection*{Comment 1.1}
+
+\begin{quote}\small The revised paper has addressed my comment.\end{quote}
+
+\Needspace{4\baselineskip}\textbf{Response:}\par
+
 We sincerely thank the reviewer for confirming that our revision addressed the concern and for the valuable feedback throughout the review process.
-\topic{Reviewer 2}
-\remark{I have no more comments.}
+
+\section*{Reviewer 2}
+
+\subsection*{Comment 2.1}
+
+\begin{quote}\small I have no more comments.\end{quote}
+
+\Needspace{4\baselineskip}\textbf{Response:}\par
+
 We appreciate the reviewer's time and constructive suggestions in the previous round. These suggestions helped us improve the clarity and rigor of the manuscript.
-\topic{Reviewer 3 \enspace$\vert$\enspace 3.1 \enspace Availability of candidate-cell observations}
-\remark{The authors have made substantial revisions to the manuscript and addressed most of my previous comments. However, several concerns remain unresolved. The newly introduced coverage priors improve the representation of potential inter-satellite interference. However, according to Eqs. (33)--(40), candidate cells associated with other satellites also participate in local graph aggregation. It remains unclear how each satellite obtains the instantaneous queue lengths, waiting times, and historical throughput of these cells without additional inter-satellite signaling.}
 
-Thank you for raising this important point. Under the single-satellite association constraint, each cell's downlink packets are buffered only on board its serving satellite. Other satellites covering the cell cannot infer its current queue length, average queueing delay, head-of-line waiting time, or historical throughput from visibility alone. We agree that obtaining these four dynamic features requires additional local inter-satellite signaling.
+\clearpage
 
-In our original simulations, the simulator maintained the queue and service states of all cells but constructed each actor's local observation using only its visible candidate cells. This baseline assumed that the corresponding traffic statistics were available at each scheduling instant. We did not explicitly model the underlying inter-satellite communication process or its delay. We apologize for not clarifying in our previous revision that these features require additional local inter-satellite signaling and that our baseline simulations neglect its delay.
+\section*{Reviewer 3}
 
-Our statement that no additional per-slot signaling is required refers specifically to the coverage priors $v_j^n$ and $\bar c_{ij}^n$. The NOCC computes both from the visibility matrix at the start of each 100-slot (200~ms) association period and distributes them with the association update.
+\subsection*{Comment 3.1}
 
-For each cell it serves, a satellite computes the four dynamic features in Eq.~(33) from its onboard queues and service records. If a real candidate cell $j$ is served by another satellite ($m_t^{n,j}=0$), satellite $n$ can obtain $[\bar q_t^{n,j},\bar d_t^{n,j},\bar w_t^{n,j},\bar\zeta_t^{n,j}]$ from the serving satellite over a direct inter-satellite link (ISL). It can use the latest available summary in graph aggregation without waiting for a new report. The mask in Eq.~(40) still limits beam illumination to locally associated cells. Each satellite schedules independently, with no need to exchange beam illumination decisions, power allocations, channel state information, or the global network state on a per-slot basis.
+\begin{quote}\small The authors have made substantial revisions to the manuscript and addressed most of my previous comments. However, several concerns remain unresolved. The newly introduced coverage priors improve the representation of potential inter-satellite interference. However, according to Eqs. (33)--(40), candidate cells associated with other satellites also participate in local graph aggregation. It remains unclear how each satellite obtains the instantaneous queue lengths, waiting times, and historical throughput of these cells without additional inter-satellite signaling.\end{quote}
 
-With four 32-bit scalars per cell, each summary occupies 16 bytes. For example, sending summaries for six shared cells in one direction every 2~ms requires 96 bytes per slot, or 0.384~Mbps. On a 100~Mbps ISL, this uses 0.384\% of the link capacity and takes about 0.0077~ms to transmit, excluding protocol overhead.
+\Needspace{4\baselineskip}\textbf{Response:}\par
 
-In a separate geometric analysis of an illustrative 16-satellite snapshot, we identified 22 pairs for which both satellites met the $40^\circ$ elevation threshold at the center of at least one shared candidate cell. The median one-way propagation delay was 1.15~ms. Delays were below 2~ms for 18 pairs and between 2 and 4~ms for the other four. With reports sent at slot boundaries and used at the first boundary after arrival, propagation alone implies lags of one and two slots, respectively.
+Thank you for raising this important point. We agree that obtaining traffic statistics for cells served by other satellites requires additional local inter-satellite signaling. Only the serving satellite buffers a cell's downlink packets. Other satellites cannot infer its queue length, average queueing delay, head-of-line waiting time, or historical throughput from visibility alone.
 
-We therefore delayed only the four dynamic features from neighboring satellites by one or two slots (2 or 4~ms). Local observations remained current. Coverage priors, action masks, and action execution timing were unchanged.
+Our statement that no per-slot inter-satellite signaling is required applies only to the coverage priors $v_j^n$ and $\bar c_{ij}^n$. The NOCC computes both from the visibility matrix at the start of each 100-slot (200~ms) association period and distributes them with the association update.
 
-We used the five policies from Table~III, each trained with a different random seed, without retraining. At each per-user rate (20, 40, and 50~Mbps), we evaluated all policies on the same 200 test cases under all three delay settings. For each rate and delay, we averaged each policy's results over the 200 cases, then computed the mean and pointwise 95\% Student's $t$ confidence interval across the five independent seeds.
+The serving satellite computes the four dynamic features in Eq.~(33) from its onboard queues and service records. For a visible candidate cell $j$ served by another satellite ($m_t^{n,j}=0$), satellite $n$ can receive $[\bar q_t^{n,j},\bar d_t^{n,j},\bar w_t^{n,j},\bar\zeta_t^{n,j}]$ from the serving satellite over a direct inter-satellite link (ISL). These summaries inform local graph aggregation. The mask in Eq.~(40) restricts beam illumination to locally associated cells. Satellites need not exchange per-slot beam decisions, power allocations, channel state information, or the global network state.
+
+The baseline simulator maintained all queue and service records. Each actor received current traffic statistics only for its visible candidate cells. We apologize for not explaining in our previous revision that obtaining these summaries requires additional local inter-satellite signaling.
+
+At 32 bits per scalar, each summary occupies 16 bytes. For example, sending summaries for six shared cells in one direction requires only 96 bytes per slot, excluding protocol overhead. On a high-capacity optical ISL, the serialization time for this payload is negligible relative to a 2~ms slot.
+
+Despite the small payload, propagation delay may degrade scheduling performance. We assume that serving satellites send traffic summaries at slot boundaries. At each scheduling instant, the receiver uses the latest available summary for each cell. The features used for graph aggregation may therefore lag behind the current queue states of cells served by neighboring satellites.
+
+To estimate this lag, we examined an illustrative snapshot of 16 LEO satellites. For 22 pairs, both satellites met the $40^\circ$ elevation threshold at the center of at least one shared candidate cell. From the inter-satellite distances, we estimated a median one-way propagation delay of 1.15~ms. Delays were below 2~ms for 18 pairs and between 2 and 4~ms for the other four. With 2~ms slots, propagation alone implies observation lags of one and two slots, respectively.
+
+To assess the impact on scheduling, we compared fixed lags of one and two slots (2 and 4~ms) with the zero-delay baseline. We delayed only the four features from neighboring satellites. Traffic features for locally served cells remained current. Coverage priors, action masks, and action timing were unchanged.
+
+We used the five independently trained policies for the proposed scheme in Table~III without further training. At each per-user rate (20, 40, and 50~Mbps), we evaluated all policies on the same 200 test cases under all three delay settings. For each rate and delay, we averaged each policy's results over the 200 cases, then computed the mean and pointwise 95\% Student's $t$ confidence interval across the five independent seeds.
+\clearpage
 \begin{center}
 \textbf{Table R3-1. Performance under fixed neighbor-observation delays}\\[6pt]
 \small
 \setlength{\tabcolsep}{2pt}
-\renewcommand{\arraystretch}{1.18}
+\renewcommand{\arraystretch}{1.2}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
 \toprule
  &\multicolumn{3}{c}{Throughput (Mbps/user)} &\multicolumn{3}{c}{RT queueing delay (slots)}\\
@@ -62,27 +103,53 @@ Delay & 20 & 40 & 50 & 20 & 40 & 50\\
 2 slots & $19.07\pm 0.28$ & $37.96\pm 0.26$ & $45.53\pm 0.35$ & $2.266\pm 0.049$ & $4.701\pm 0.052$ & $7.652\pm 0.085$\\
 \bottomrule
 \end{tabular*}\\[4pt]
-\parbox{\linewidth}{\footnotesize\color{muted}Entries are means $\pm$ half-widths of pointwise 95\% confidence intervals. Column headings 20, 40, and 50 denote per-user input rates in Mbps.}
+\parbox{\linewidth}{\footnotesize Entries are means $\pm$ half-widths of pointwise 95\% confidence intervals. Column headings 20, 40, and 50 denote per-user input rates in Mbps.}
 \end{center}
-Across all three loads and both lags, mean throughput fell by less than 1\% and mean RT queueing delay rose by less than 0.3\% relative to the baseline (Table~R3-1). The largest relative changes in these means were a 0.89\% decrease and a 0.24\% increase, respectively, at 50~Mbps with a two-slot lag. The short lags tested thus had little effect on either metric.
+Across all three loads and both lags, mean throughput fell by less than 1\% and mean RT queueing delay rose by less than 0.3\% relative to the baseline (Table~R3-1). The largest relative changes in these means were a 0.89\% decrease and a 0.24\% increase, respectively, at 50~Mbps with a two-slot lag. Under the tested conditions, delays of one or two slots in traffic summaries from neighboring satellites had little effect on mean throughput or mean RT queueing delay.
 
-Section~I (p.~3) now limits the claim of no per-slot signaling to the two coverage priors. Section~V-A (p.~7, after Eq.~(34)) explains how the serving satellite shares traffic summaries. Algorithm~2 (p.~10, line~11) specifies that the local observation includes features of visible candidate cells.
+We revised the manuscript to distinguish the coverage priors from the dynamic features shared by neighboring satellites. We also updated the observation step in Algorithm~2.
 
-Our simulations focus on hierarchical load balancing and cooperative beam hopping. Detailed modeling of ISL protocols, congestion, and packet loss lies beyond the scope of this study.
+\Needspace{7\baselineskip}{\small\textbf{Selected revised manuscript text (Section~I, third contribution, p.~3)}\par}
+\begin{quote}\small\color{revisionblue}
+Each satellite's actor uses local observations to select the cells to illuminate and allocate transmit power among the corresponding beams. Its graph attention network (GAT) uses a coverage-overlap node feature and a common-visibility prior to represent potential inter-satellite interference. The NOCC updates both once per association period, so neither requires per-slot inter-satellite signaling. A gated recurrent unit (GRU) captures temporal dependencies.
+\end{quote}
 
-We would be happy to include this analysis and the experimental results in the manuscript if the reviewer finds them helpful.
+\Needspace{7\baselineskip}{\small\textbf{Selected revised manuscript text (Section~V-A, after Eq.~(34), p.~7)}\par}
+\begin{quote}\small\color{revisionblue}
+Only the serving satellite buffers a cell's downlink packets. It computes the first four features in~(33) from its onboard queues and service records. For local graph aggregation, it can send these four scalars over inter-satellite links (ISLs) to neighboring satellites whose candidate sets include the cell. Given their compact size, these summaries can be exchanged over high-speed laser ISLs with little signaling overhead.
+\end{quote}
 
-\topic{Reviewer 3 \enspace$\vert$\enspace 3.2 \enspace Related work}
-\remark{In addition, the related work can be strengthened by discussing related topics, such as Joint Beam Direction Control and Radio Resource Allocation, Satellite-Terrestrial Integrated Fog Networks.}
-Thank you for these suggestions. We now discuss both topics in Section~I (p.~2). Yuan et al.~[27] jointly optimized beam directions, time slots, subchannels, and power while accounting for user fairness. Given the cell associations, our scheduler selects cells and allocates power based on queue states and delay requirements.
+\Needspace{7\baselineskip}{\small\textbf{Selected revised manuscript text (Algorithm~2, line~11, p.~10)}\par}
+\begin{quote}\small\color{revisionblue}
+Construct $o_t^n=\mathcal G_t^n$ from the traffic and service features of visible candidate cells and the period-level coverage priors. Obtain the action mask $m_t^n$.
+\end{quote}
 
-The satellite-terrestrial integrated fog architecture in~[30] combines onboard radio resource management with cloud-assisted mobility management. In our framework, the ground controller periodically updates cell associations, while satellites schedule beams and allocate power each slot.
+We would be happy to include the signaling and propagation delay analysis and the additional simulation results in the manuscript if the reviewer finds them helpful.
 
-{\footnotesize\color{muted}\raggedright
+\clearpage
+
+\subsection*{Comment 3.2}
+
+\begin{quote}\small In addition, the related work can be strengthened by discussing related topics, such as Joint Beam Direction Control and Radio Resource Allocation, Satellite-Terrestrial Integrated Fog Networks.\end{quote}
+
+\Needspace{4\baselineskip}\textbf{Response:}\par
+
+Thank you for these suggestions. We have expanded the discussion in Section~I (p.~2) to cover joint beam direction control and radio resource allocation~[27] and satellite-terrestrial integrated fog networks~[30].
+
+\Needspace{7\baselineskip}{\small\textbf{Selected revised manuscript text (Section~I, p.~2, Ref.~[27])}\par}
+\begin{quote}\small\color{revisionblue}
+Yuan et al.~[27] combined matching with externalities and successive convex approximation to jointly optimize beam directions, time slots, subchannels, and transmit power. Their approach improves the long-term sum rate while accounting for user fairness.
+\end{quote}
+
+\Needspace{7\baselineskip}{\small\textbf{Selected revised manuscript text (Section~I, p.~2, Ref.~[30])}\par}
+\begin{quote}\small\color{revisionblue}
+Yuan et al.~[30] proposed a satellite-terrestrial integrated fog architecture. Onboard processing enables adaptive beam scheduling, while cloud--fog collaboration supports mobility management.
+\end{quote}
+
+\section*{References cited in these responses}
+{\small\raggedright
 [27] S. Yuan, Y. Sun, M. Peng, and R. Yuan, ``Joint beam direction control and radio resource allocation in dynamic multi-beam LEO satellite networks,''\space{}\textit{IEEE Trans. Veh. Technol.}, vol.~73, no.~6, pp.~8222--8237, Jun.~2024. \href{https://doi.org/10.1109/TVT.2024.3353339}{doi: 10.1109/TVT.2024.3353339}.\par
 [30] S. Yuan, M. Peng, and Y. Sun, ``Satellite-terrestrial integrated fog networks: Architecture, technologies, and challenges,''\space{}\textit{IEEE Wireless Commun.}, vol.~32, no.~4, pp.~208--215, Aug.~2025. \href{https://doi.org/10.1109/MWC.011.2400262}{doi: 10.1109/MWC.011.2400262}.\par}
 
 Sincerely,\\The Authors
 \end{document}
-
-
