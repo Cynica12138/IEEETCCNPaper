@@ -1,0 +1,58 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=19mm,headheight=15pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\setmainfont{Times New Roman}
+\usepackage{xcolor,fancyhdr,amsmath}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{182E40}
+\definecolor{navy}{HTML}{174168}
+\definecolor{new}{HTML}{0046AF}
+\definecolor{old}{HTML}{4C5F70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{old}TCCN-TP-26-1155 \quad R1 $\rightarrow$ R2}
+\fancyhead[R]{\small\color{old}正文修改对照 \quad English / 中文}
+\fancyfoot[C]{\small\color{old}\thepage\ / 2}
+\linespread{1.17}\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\newcommand{\titleline}[1]{{\color{navy}\LARGE\bfseries #1\par}\vspace{3pt}}
+\newcommand{\itemhead}[2]{\par\medskip{\color{navy}\large\bfseries #1}\hfill{\color{old}\small #2}\par}
+\newcommand{\before}[2]{{\color{old}\textbf{R1\enspace 修改前}\quad #1\par #2\par}}
+\newcommand{\after}[2]{{\color{new}\textbf{R2\enspace 修改后}\quad #1\par}{\color{ink}#2\par}}
+\newcommand{\add}[2]{{\color{new}\textbf{R2\enspace 新增}\quad #1\par}{\color{ink}#2\par}}
+\begin{document}
+\color{ink}
+\titleline{引言与相关工作}
+{\small 页码按 R2 清稿标注。英文摘录保留各自版本的文献编号。}
+\itemhead{联合波束控制与资源分配}{第 2 页 \quad Section I \quad R3.2}
+{\color{old}\textbf{R1\enspace 修改前}\quad \ldots\ suppress inter-beam interference. To address the scheduling complexity caused by interference coupling and time-varying traffic in multi-satellite multibeam systems, [27] employed proximal policy optimization (PPO) for multi-satellite beam hopping scheduling.\par ……抑制波束间干扰。为应对多卫星多波束系统中干扰耦合和时变业务带来的调度复杂性，文献 [27] 采用近端策略优化（PPO）进行多卫星跳波束调度。两句之间新增下述内容。\par}
+
+\add{Yuan et al.~[27] jointly optimized beam directions, time slots, subchannels, and transmit power to improve the long-term sum rate while accounting for user fairness.}{Yuan 等人 [27] 联合优化波束方向、时隙、子信道和发射功率，在兼顾用户公平性的同时提高长期总速率。}
+
+\itemhead{星地一体化雾网络}{第 2 页 \quad Section I \quad R3.2}
+\before{More recently,~[29]{} proposed a multi-satellite cooperative architecture based on inter-satellite links, where DQN is used to make real-time beam pointing decisions.}{近期，文献 [29] 提出了一种基于星间链路的多卫星协同架构，利用 DQN 实时进行波束指向决策。}
+
+\after{In the satellite-terrestrial fog architecture proposed in~[30], satellites manage radio resources on board and coordinate with the terrestrial cloud to support mobility. Wang et al.~[31] proposed a multi-satellite cooperative architecture based on inter-satellite links, where DQN is used to make real-time beam pointing decisions.}{在文献 [30] 提出的星地一体化雾网络架构中，卫星在星上管理无线资源，并与地面云平台协同支持移动性管理。Wang 等人 [31] 提出了一种基于星间链路的多卫星协同架构，利用 DQN 实时进行波束指向决策。}
+
+\itemhead{第三个贡献点}{第 3 页 \quad Section I \quad R3.1}
+\before{During decentralized execution, each satellite runs a local copy of the trained actor to select beams and allocate power based on its own observations. To capture inter-satellite interference without slot-level inter-satellite signaling overhead or high computational complexity, multi-satellite visibility is embedded into a coverage-overlap node feature and a common-visibility graph attention network (GAT) prior, while a gated recurrent unit (GRU) models temporal dynamics.}{在分布式执行阶段，每颗卫星运行已训练的策略网络（Actor）的本地副本，根据自身观测选择波束并分配功率。为在不引入逐时隙星间信令开销或较高计算复杂度的情况下表征星间干扰，将多卫星可见性信息嵌入覆盖重叠节点特征和共同可见性图注意力网络（GAT）先验中，同时采用门控循环单元（GRU）对时间动态特性进行建模。}
+
+\after{Each satellite's actor selects beams and allocates power based on local observations. Its graph attention network (GAT) uses a coverage-overlap node feature and a common-visibility prior to represent potential inter-satellite interference. The NOCC updates both once per association period, so neither requires per-slot inter-satellite signaling. A gated recurrent unit (GRU) captures temporal dependencies.}{每颗卫星的 Actor 根据局部观测选择波束并分配功率。其图注意力网络（GAT）利用覆盖重叠节点特征和共同可见性先验表征潜在的星间干扰。NOCC 每个关联周期更新一次这两项信息，因此二者均无需逐时隙星间信令。门控循环单元（GRU）用于捕获时间依赖关系。}
+
+\newpage
+\titleline{局部观测与算法步骤}
+\itemhead{候选小区的动态特征来源}{第 7 页 \quad Section V-A-2 \quad R3.1}
+\before{The local and global coverage degrees satisfy $v_j^n=v_{\mathrm{cov}}^{\chi_n(j)}$.\par The node features of all candidate cells are stacked to form the node feature matrix \ldots}{局部覆盖度与全局覆盖度满足 $v_j^n=v_{\mathrm{cov}}^{\chi_n(j)}$。随后，将所有候选小区的节点特征堆叠成节点特征矩阵……}
+
+{\small 式（34）后的上述两句均保留，在两句之间增加以下说明。\par}
+\add{Only the serving satellite buffers a cell's downlink packets. It computes the first four features in~(33) from its onboard queues and service records. For local graph aggregation, it can send these four scalars over inter-satellite links (ISLs) to neighboring satellites whose candidate sets include the cell.}{每个小区的下行数据包仅缓存在其服务卫星上。该卫星根据星上队列和服务记录计算式（33）中的前四项特征。对于同样将该小区纳入候选集的邻星，服务卫星可通过星间链路（ISL）向其发送这四个标量，供邻星进行局部图聚合。}
+
+\itemhead{构造局部观测}{第 10 页 \quad Algorithm 2，第 11 行 \quad R3.1}
+\before{Construct $o_t^n=\mathcal G_t^n$ from local traffic and service features and the period-level coverage priors; obtain action mask $m_t^n$.}{根据本地业务和服务特征以及周期级覆盖先验构造局部观测 $o_t^n=\mathcal G_t^n$，并获取动作掩码 $m_t^n$。}
+
+\after{Construct $o_t^n=\mathcal G_t^n$ from the traffic and service features of visible candidate cells and the period-level coverage priors. Obtain the action mask $m_t^n$.}{根据可见候选小区的业务和服务特征以及周期级覆盖先验构造局部观测 $o_t^n=\mathcal G_t^n$，并获取动作掩码 $m_t^n$。}
+
+\bigskip
+\itemhead{新增参考文献}{第 16 页 \quad References \quad R3.2}
+{\color{old}R1 共 44 篇参考文献。R2 按首次引用顺序插入以下两篇，共 46 篇。\par}
+\medskip{\color{new}[27] S. Yuan, Y. Sun, M. Peng, and R. Yuan, ``Joint beam direction control and radio resource allocation in dynamic multi-beam LEO satellite networks,'' \textit{IEEE Trans. Veh. Technol.}, vol. 73, no. 6, pp. 8222--8237, Jun. 2024.\par}动态多波束低轨卫星网络中的波束方向与无线资源联合优化。\par
+\medskip{\color{new}[30] S. Yuan, M. Peng, and Y. Sun, ``Satellite-terrestrial integrated fog networks: Architecture, technologies, and challenges,'' \textit{IEEE Wireless Commun.}, vol. 32, no. 4, pp. 208--215, Aug. 2025.\par}星地一体化雾网络的架构、技术与挑战。\par
+\end{document}
