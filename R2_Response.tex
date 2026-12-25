@@ -9,7 +9,7 @@
 \fancyhead[L]{\small\color{muted}TCCN-TP-26-1155.R1}
 \fancyhead[R]{\small\color{muted}Response to Reviewers}
 \fancyfoot[C]{\thepage}
-\setlength{\parskip}{2.5pt}\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.9pt}\setlength{\parindent}{0pt}
 \newcommand{\topic}[1]{\par\medskip{\color{navy}\large\bfseries #1}\par}
 \newcommand{\remark}[1]{{\color{muted}\itshape #1\par}}
 \begin{document}
@@ -33,7 +33,7 @@ We appreciate the reviewer's time and constructive suggestions in the previous r
 
 Thank you for raising this important point. Under the single-satellite association constraint, each cell's downlink packets are buffered only on board its serving satellite. Other satellites covering the cell cannot infer its current queue length, average queueing delay, head-of-line waiting time, or historical throughput from visibility alone. We agree that obtaining these four dynamic features requires additional local inter-satellite signaling.
 
-In our original simulations, the simulator maintained the queue and service states of all cells but constructed each actor's local observation using only its visible candidate cells. This baseline assumed that the corresponding traffic statistics were available at each scheduling instant. We did not explicitly model the underlying inter-satellite communication process or its delay. We apologize for not making this assumption clear in the previous revision.
+In our original simulations, the simulator maintained the queue and service states of all cells but constructed each actor's local observation using only its visible candidate cells. This baseline assumed that the corresponding traffic statistics were available at each scheduling instant. We did not explicitly model the underlying inter-satellite communication process or its delay. We apologize for not clarifying in our previous revision that these features require additional local inter-satellite signaling and that our baseline simulations neglect its delay.
 
 Our statement that no additional per-slot signaling is required refers specifically to the coverage priors $v_j^n$ and $\bar c_{ij}^n$. The NOCC computes both from the visibility matrix at the start of each 100-slot (200~ms) association period and distributes them with the association update.
 
