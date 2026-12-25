@@ -43,7 +43,7 @@
 \before{The local and global coverage degrees satisfy $v_j^n=v_{\mathrm{cov}}^{\chi_n(j)}$.\par The node features of all candidate cells are stacked to form the node feature matrix \ldots}{局部覆盖度与全局覆盖度满足 $v_j^n=v_{\mathrm{cov}}^{\chi_n(j)}$。随后，将所有候选小区的节点特征堆叠成节点特征矩阵……}
 
 {\small 式（34）后的上述两句均保留，在两句之间增加以下说明。\par}
-\add{Only the serving satellite buffers a cell's downlink packets. It computes the first four features in~(33) from its onboard queues and service records. For local graph aggregation, it can send these four scalars over inter-satellite links (ISLs) to neighboring satellites whose candidate sets include the cell. Given their compact size, these summaries can be exchanged over high-speed laser ISLs with little signaling overhead.}{每个小区的下行数据包仅缓存在其服务卫星上。该卫星根据星上队列和服务记录计算式（33）中的前四项特征。对于同样将该小区纳入候选集的邻星，服务卫星可通过星间链路（ISL）向其发送这四个标量，供邻星进行局部图聚合。这些业务摘要较为精简，通过高速激光星间链路交换时仅需少量信令开销。}
+\add{Only the serving satellite buffers a cell's downlink packets. It computes the first four features in~(33) from its onboard queues and service records. For local graph aggregation, it can send these four scalars over inter-satellite links (ISLs) to neighboring satellites whose candidate sets include the cell. Given their compact size, these traffic summaries can be exchanged over high-speed laser ISLs with little signaling overhead.}{每个小区的下行数据包仅缓存在其服务卫星上。该卫星根据星上队列和服务记录计算式（33）中的前四项特征。对于同样将该小区纳入候选集的邻星，服务卫星可通过星间链路（ISL）向其发送这四个标量，供邻星进行局部图聚合。这些业务摘要较为精简，通过高速激光星间链路交换时仅需少量信令开销。}
 
 \itemhead{构造局部观测}{第 10 页 \quad Algorithm 2，第 11 行 \quad R3.1}
 \before{Construct $o_t^n=\mathcal G_t^n$ from local traffic and service features and the period-level coverage priors; obtain action mask $m_t^n$.}{根据本地业务和服务特征以及周期级覆盖先验构造局部观测 $o_t^n=\mathcal G_t^n$，并获取动作掩码 $m_t^n$。}
